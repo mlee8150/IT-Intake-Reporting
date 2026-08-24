@@ -47,6 +47,22 @@ Defaults `--week-ending` to the most recent Monday if omitted. Writes
 `output/IT_Intake_Weekly_Exec_Summary_<date>.pptx` and appends a row to
 `config/rolling_history.xlsx`.
 
+## Reconstructing historical status data
+
+`scripts/ti_history.py` is a standalone backfill tool that walks the full
+Jira changelog (not just live transition emails) to reconstruct
+`output/transitions.csv` (weekly flow: what moved where) and
+`output/snapshots.csv` (weekly stock: status distribution over time) for the
+Technology Intake project. Useful for trend analysis or bootstrapping
+`config/rolling_history.xlsx` when mailbox history doesn't go back far enough.
+
+```bash
+python scripts/ti_history.py
+```
+
+Uses the same `JIRA_BASE_URL` / `JIRA_EMAIL` / `JIRA_API_TOKEN` settings as
+the main pipeline (see Setup above).
+
 ## Tests
 
 ```bash
